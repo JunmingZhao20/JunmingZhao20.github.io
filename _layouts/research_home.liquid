@@ -1,0 +1,16 @@
+---
+layout: portfolio
+---
+<section class="intro" aria-labelledby="profile-name">
+  <h1 id="profile-name">{{ site.title }}</h1>
+  <div class="biography">{{ content }}</div>
+  <div class="profile-links">
+    <a href="mailto:{{ page.email }}">{{ page.email }}</a>
+    <a href="https://github.com/JunmingZhao20">GitHub</a>
+  </div>
+</section>
+
+<section id="research" aria-labelledby="research-heading">
+  <h2 class="section-heading" id="research-heading">Publications</h2>
+  {% include research_list.liquid %}
+</section>

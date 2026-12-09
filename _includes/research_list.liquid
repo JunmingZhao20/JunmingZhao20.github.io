@@ -1,0 +1,7 @@
+<div class="research-list">
+  {% if include.projects %}
+    {% bibliography --template research_entry --group_by none --query @*[website] %}
+  {% else %}
+    {% bibliography --template research_entry --group_by none %}
+  {% endif %}
+</div>

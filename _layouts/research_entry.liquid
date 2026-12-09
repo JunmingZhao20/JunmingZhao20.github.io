@@ -1,0 +1,61 @@
+---
+---
+{% assign media_dir = '/assets/img/publication_preview/' %}
+<article class="research-entry{% if entry.highlighted == 'true' %} research-highlight{% endif %}" id="{{ entry.key | escape }}">
+  <div class="research-copy">
+    <h3>{{ entry.title | escape }}</h3>
+    <p class="research-authors">
+      {%- for author in entry.author_array -%}
+        {%- assign last_name = author.last | remove: '*' -%}
+        {%- capture author_name -%}{{ author.first | escape }} {{ last_name | escape }}{%- endcapture -%}
+        {%- if author.first == site.first_name and last_name == site.last_name -%}
+          <strong>{{ author_name }}</strong>
+        {%- else -%}
+          {{ author_name }}
+        {%- endif -%}
+        {%- if author.last contains '*' -%}
+          <sup>*</sup>
+        {%- endif -%}
+        {%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}
+      {%- endfor -%}
+    </p>
+    {% if entry.annotation %}
+      <p class="contribution-note">{{ entry.annotation | escape }}</p>
+    {% endif %}
+    {% assign venue = entry.custom_venue | default: entry.journal | default: entry.booktitle | default: entry.year %}
+    <p class="research-meta">{{ venue | escape | replace: ' · Spotlight', ' · <strong>Spotlight</strong>' }}</p>
+    <div class="research-links">
+      {% if entry.website -%}
+        <a href="{{ entry.website | escape }}">Project page</a>
+      {%- endif %}
+      {% if entry.pdf %}
+        {% assign paper_url = entry.pdf %}
+        {% unless paper_url contains '://' %}
+          {% assign paper_url = paper_url | prepend: '/assets/pdf/' | relative_url %}
+        {% endunless %}
+        <a href="{{ paper_url | escape }}">Paper</a>
+      {% endif %}
+      {% if entry.code -%}
+        <a href="{{ entry.code | escape }}">Code</a>
+      {%- endif %}
+    </div>
+  </div>
+  {% if entry.preview %}
+    <div class="research-figure">
+      <picture class="research-media">
+        {% if entry.preview_still %}
+          <source media="(prefers-reduced-motion: reduce)" srcset="{{ entry.preview_still | prepend: media_dir | relative_url }}">
+        {% endif %}
+        <img
+          src="{{ entry.preview | prepend: media_dir | relative_url }}"
+          alt="{{ entry.preview_alt | default: entry.title | escape }}"
+          loading="lazy"
+          decoding="async"
+        >
+      </picture>
+      {% if entry.preview_still %}
+        <button type="button" class="motion-toggle" aria-label="Pause animation" hidden><span aria-hidden="true"></span></button>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>
