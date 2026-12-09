@@ -6,6 +6,9 @@ layout: portfolio
   <div class="biography">{{ content }}</div>
   <div class="profile-links">
     <a href="mailto:{{ page.email }}">{{ page.email }}</a>
+    {% if site.data.socials.scholar_userid %}
+      <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid | url_encode }}&amp;hl=en">Google Scholar</a>
+    {% endif %}
     <a href="https://github.com/JunmingZhao20">GitHub</a>
   </div>
 </section>
